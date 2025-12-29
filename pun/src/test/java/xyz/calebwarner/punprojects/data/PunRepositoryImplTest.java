@@ -38,15 +38,34 @@
 package xyz.calebwarner.punprojects.data;
 
 import org.junit.jupiter.api.Test;
+import xyz.calebwarner.punprojects.model.Pun;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public class PunRepositoryImplTest {
+class PunRepositoryImplTest {
 
     @Test
     void punRepositoryImplExists() {
-        PunRepository punRepo = new PunRepositoryImpl();
-        assertNotNull(punRepo);
+        PunRepository punRepository = new PunRepositoryImpl();
+        assertNotNull(punRepository);
     }
+
+    @Test
+    void getPunById_returnsANonNullPun() {
+        PunRepository punRepository = new PunRepositoryImpl();
+        Pun pun = punRepository.getPunById(1L);
+        assertNotNull(pun);
+    }
+
+    @Test
+    void getPunById_returnsAPunWithPunString() {
+        String expectedPunString = "This is clearly a pun";
+        PunRepository punRepository = new PunRepositoryImpl();
+        Pun pun = punRepository.getPunById(1L);
+        assertNotNull(pun);
+        assertEquals(expectedPunString, pun.punString());
+    }
+
 
 }

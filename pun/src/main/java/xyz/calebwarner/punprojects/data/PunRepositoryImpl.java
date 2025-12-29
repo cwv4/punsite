@@ -42,8 +42,8 @@ import xyz.calebwarner.punprojects.model.Pun;
 public class PunRepositoryImpl implements PunRepository {
 
     @Override
-    public Pun getPunById() {
-        return null;
+    public Pun getPunById(Long id) {
+        return new Pun("This is clearly a pun");
     }
 
 }
