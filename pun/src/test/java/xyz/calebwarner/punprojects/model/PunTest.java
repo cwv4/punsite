@@ -12,7 +12,7 @@ class PunTest {
 
     @Test
     void punClassExists() {
-        Pun pun = new Pun();
+        Pun pun = new Pun("");
         assertNotNull(pun);
     }
 
@@ -20,30 +20,14 @@ class PunTest {
     void punConstructor_returnsNewPun() {
         String punString = "This is clearly a pun";
         Pun pun = new Pun(punString);
-        assertEquals(punString, pun.getPunString());
-    }
-
-    @Test
-    void setString_setsTheString() {
-        String punString = "This is clearly a pun";
-        Pun pun = new Pun();
-        pun.setPunString("This is clearly a pun");
-        assertEquals(punString, pun.getPunString());
-    }
-
-    @Test
-    void setString_overwritesConstructorString() {
-        String punString = "This is clearly another pun";
-        Pun pun = new Pun("This is clearly a pun");
-        pun.setPunString(punString);
-        assertEquals(punString, pun.getPunString());
+        assertEquals(punString, pun.punString());
     }
 
     @Test
     void getString_getsTheString() {
         String punString = "This is clearly a pun";
         Pun pun = new Pun(punString);
-        String getString = pun.getPunString();
+        String getString = pun.punString();
         assertEquals(punString, getString);
     }
 
@@ -77,9 +61,9 @@ class PunTest {
     }
 
     @Test
-    void toString_returnsPunString() {
+    void toString_returnsPunRepresentation() {
+        String expectedString = "Pun[punString=This is clearly a pun]";
         Pun pun = new Pun("This is clearly a pun");
-        String punString = pun.toString();
-        assertEquals(pun.getPunString(), punString);
+        assertEquals(expectedString, pun.toString());
     }
 }
