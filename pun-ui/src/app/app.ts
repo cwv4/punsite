@@ -7,6 +7,7 @@ import { Home } from '@features/home/home';
   templateUrl: './app.html',
   styleUrl: './app.css',
   imports: [Header, Home],
+  standalone: true,
 })
 export class App {
   protected readonly title = signal('pun-ui');
