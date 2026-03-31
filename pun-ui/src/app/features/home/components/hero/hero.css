@@ -1,0 +1,10 @@
+:host {
+  display: flex;
+  justify-content: center;
+  background-color: var(--light-theme);
+  padding: var(--spacing) 0;
+}
+
+.hero-text {
+  font-size: var(--font-size-lg);
+}
