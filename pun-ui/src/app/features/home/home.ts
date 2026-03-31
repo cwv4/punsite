@@ -6,7 +6,6 @@ import { PunOfDay } from '@features/home/components/pun-of-day/pun-of-day';
   selector: 'app-home',
   imports: [Hero, PunOfDay],
   templateUrl: './home.html',
-  styleUrl: './home.css',
   standalone: true,
 })
 export class Home {}

@@ -7,7 +7,7 @@
 }
 
 .title {
-  color: var(--light-theme);
   font-size: var(--font-size-md);
+  color: var(--light-theme);
   padding-bottom: var(--spacing-16);
 }
