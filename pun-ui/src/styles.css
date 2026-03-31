@@ -1,6 +1,17 @@
 * {
   margin: 0;
   padding: 0;
+  font-family: Inter, sans-serif;
+}
+
+:root {
+  --light-theme: #f7f9fa;
+  --dark-theme: #1d2d39;
+  --light-blue: #b8e2ea;
+  --border-radius: 1rem;
+  --spacing: 5rem;
+  --font-size-lg: 3rem;
+  --font-size-md: 2.25rem;
 }
 
 body {
