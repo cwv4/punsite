@@ -3,10 +3,11 @@
   flex-direction: column;
   align-items: center;
   background-color: var(--dark-theme);
-  padding: var(--spacing) 0;
+  padding: var(--spacing-16) 0;
 }
 
 .title {
   color: var(--light-theme);
   font-size: var(--font-size-md);
+  padding-bottom: var(--spacing-16);
 }

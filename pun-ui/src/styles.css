@@ -5,13 +5,23 @@
 }
 
 :root {
+  /* Colors */
   --light-theme: #f7f9fa;
   --dark-theme: #1d2d39;
   --light-blue: #b8e2ea;
-  --border-radius: 1rem;
-  --spacing: 5rem;
+
+  /* Typography */
   --font-size-lg: 3rem;
   --font-size-md: 2.25rem;
+  --font-size-sm: 1.25rem;
+
+  /* Spacing */
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+
+  /* Misc */
+  --border-radius: 1rem;
 }
 
 body {

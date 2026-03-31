@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  background-color: var(--card-bg-color, var(--light-theme));
+  padding: var(--spacing-12) 0;
+  border-radius: var(--border-radius);
+  width: 40%;
+}
+
+.card-text {
+  font-size: var(--font-size-sm);
+  color: var(--card-text-color, var(--dark-theme));
+  padding: 0 var(--spacing-16);
+}
