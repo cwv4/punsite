@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Hero } from '@features/home/components/hero/hero';
+import { Hero } from '../../shared/components/hero/hero';
 import { PunOfDay } from '@features/home/components/pun-of-day/pun-of-day';
 
 @Component({

@@ -19,4 +19,14 @@ describe('Hero', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  describe('Inputs', () => {
+    it('should have a heading', () => {
+      expect(component.heading()).toBe('Punsite');
+    });
+
+    it('should have a subheading', () => {
+      expect(component.subheading()).toBe('');
+    });
+  });
 });
