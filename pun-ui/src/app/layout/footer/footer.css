@@ -1,6 +1,6 @@
 :host {
   display: block;
-  background-color: var(--light-gray);
+  background-color: var(--color-gray-400);
 }
 
 .footer-container {
@@ -34,5 +34,5 @@
   display: flex;
   justify-content: center;
   padding: var(--spacing-4) 0;
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
 }

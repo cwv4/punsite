@@ -3,11 +3,11 @@
   width: 40%;
   padding: var(--spacing-12) 0;
   border-radius: var(--border-radius);
-  background-color: var(--card-bg-color, var(--light-theme));
+  background-color: var(--card-bg-color, transparent);
 }
 
 .card-text {
   padding: 0 var(--spacing-16);
-  font-size: var(--font-size-sm);
-  color: var(--card-text-color, var(--dark-theme));
+  font-size: var(--font-size-xl);
+  color: var(--card-text-color, var(--color-blue-950));
 }
