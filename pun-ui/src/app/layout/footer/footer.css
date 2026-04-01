@@ -16,7 +16,7 @@
   display: block;
   width: auto;
   object-fit: contain;
-  max-height: 4rem;
+  max-height: 2.5rem;
 }
 
 .footer-nav {
@@ -34,4 +34,5 @@
   display: flex;
   justify-content: center;
   padding: var(--spacing-4) 0;
+  font-size: 0.6rem;
 }

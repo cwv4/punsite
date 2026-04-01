@@ -9,7 +9,7 @@
   --light-theme: #f7f9fa;
   --dark-theme: #1d2d39;
   --light-blue: #b8e2ea;
-  --light-gray: #d1d5db;
+  --light-gray: #a6a8ac;
 
   /* Typography */
   --font-size-lg: 3rem;
@@ -29,4 +29,9 @@
 
 body {
   background-color: #f7f9fa;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
 }
