@@ -17,7 +17,8 @@
     "baseUrl": "src",
     "paths": {
       "@layout/*": ["app/layout/*"],
-      "@features/*": ["app/features/*"]
+      "@features/*": ["app/features/*"],
+      "@shared/*": ["app/shared/*"]
     }
   },
   "angularCompilerOptions": {
