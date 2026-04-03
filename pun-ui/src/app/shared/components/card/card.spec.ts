@@ -19,4 +19,15 @@ describe('Card', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  describe('Card text', () => {
+    it('should be defined', () => {
+      expect(component.cardText).toBeDefined();
+      expect(component.cardText()).toBeDefined();
+    });
+
+    it('should be empty by default', () => {
+      expect(component.cardText()).toBe('');
+    });
+  });
 });
