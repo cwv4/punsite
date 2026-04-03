@@ -1,1 +1,5 @@
-<p>card-list works!</p>
+<div class="card-list">
+  @for (cardText of getCardTextList(); track $index) {
+    <app-card [cardText]="cardText" class="card-item" />
+  }
+</div>

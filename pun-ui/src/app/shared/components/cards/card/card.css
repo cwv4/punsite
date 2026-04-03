@@ -1,13 +1,13 @@
 :host {
-  display: flex;
-  width: 70%;
-  padding: var(--spacing-12) 0;
+  display: block;
+  padding: var(--spacing-12) var(--spacing-16);
   border-radius: var(--border-radius);
+  max-width: 580px;
   background-color: var(--card-bg-color, inherit);
 }
 
 .card-text {
-  padding: 0 var(--spacing-16);
   font-size: var(--font-size-xl);
   color: var(--card-text-color, inherit);
+  text-align: center;
 }

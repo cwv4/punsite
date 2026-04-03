@@ -19,4 +19,15 @@ describe('CardList', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  describe('Card text list', () => {
+    it('should be defined', () => {
+      expect(component.cardTextList).toBeDefined();
+      expect(component.cardTextList()).toBeDefined();
+    });
+
+    it('should be an empty array by default', () => {
+      expect(component.cardTextList()).toEqual([]);
+    });
+  });
 });
