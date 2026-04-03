@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Card } from '@shared/components/card/card';
+import { Card } from '@shared/components/cards/card/card';
 import { Container } from '@shared/components/container/container';
 
 @Component({
