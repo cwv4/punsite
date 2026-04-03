@@ -1,18 +1,5 @@
-:host {
-  display: flex;
-  justify-content: center;
-  padding: var(--spacing-20) 0;
-}
-
-.heading {
-  font-size: var(--font-size-5xl);
-  color: var(--color-blue-950);
-  text-align: center;
-}
-
 .subheading {
   padding: var(--spacing-10) 0 0;
   font-size: var(--font-size-3xl);
   color: var(--color-blue-700);
-  text-align: center;
 }
