@@ -4,6 +4,7 @@
   color: var(--color-blue-50);
   background: linear-gradient(165deg, var(--color-blue-950), var(--color-blue-800));
   overflow: hidden;
+  box-sizing: content-box;
 }
 
 .nav-container {
