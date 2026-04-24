@@ -89,9 +89,18 @@ h5 {
 }
 
 h6 {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
 }
 
 p {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-xl);
+}
+
+/* Custom Classes */
+.text-block {
+  display: flex;
+  font-weight: 600;
+  text-align: center;
+  gap: 1rem;
+  padding-top: 1rem;
 }
