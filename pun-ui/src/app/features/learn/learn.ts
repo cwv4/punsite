@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { Hero } from '@shared/components/hero/hero';
 import { CardList } from '@shared/components/cards/card-list/card-list';
+import { Container } from '@shared/components/container/container';
 
 @Component({
   selector: 'app-learn',
-  imports: [Hero, CardList],
+  imports: [Hero, CardList, Container],
   templateUrl: './learn.html',
+  styleUrl: './learn.css',
 })
 export class Learn {
   learningCards: string[] = [

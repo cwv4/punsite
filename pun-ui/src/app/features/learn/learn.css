@@ -1,0 +1,15 @@
+.pun-and-joke {
+  display: flex;
+  font-weight: 600;
+  text-align: center;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.pun-and-joke h3 {
+  padding-bottom: 2rem;
+}
+
+.pun-and-joke p {
+  font-size: var(--font-size-xl);
+}
