@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { Hero } from '@shared/components/hero/hero';
-import { PunOfDay } from '@features/home/components/pun-of-day/pun-of-day';
+import { Container } from '@shared/components/container/container';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, PunOfDay],
+  imports: [Hero, Container],
   templateUrl: './home.html',
-  standalone: true,
+  styleUrl: './home.css',
 })
 export class Home {}

@@ -8,6 +8,5 @@ import { Learn } from '@features/learn/learn';
   selector: 'app-root',
   templateUrl: './app.html',
   imports: [Header, Footer, Home, Learn],
-  standalone: true,
 })
 export class App {}

@@ -1,25 +1,41 @@
-<app-hero [heading]="'Learn About Puns'" [subheading]="'What are puns anyway?'" />
-<app-card-list
-  [cardTextList]="learningCards"
-  style="--card-bg-color: var(--color-blue-950); --card-text-color: var(--color-blue-50)"
-/>
-<app-container class="text-block difference-block">
-  <h3 class="difference-header">Difference Between Jokes and Puns</h3>
-  <p>
-    A common misunderstanding about puns is that there is a difference between a joke and a pun. All
-    puns are jokes, but not all jokes are puns. A pun requires a double meaning of a word or phrase.
-    For example, here is a joke that is not a pun:
+<app-container>
+  <app-hero [heading]="'Learn About Puns'" [subheading]="'What are puns anyway?'" />
+</app-container>
+
+<div class="card-list">
+  <p class="card">
+    According to Merriam-Webster, a pun is the (usually humorous) use of a word in such a way as to
+    suggest two or more of its meanings or the meaning of another word similar in sound
   </p>
-  <p>What do you call a can opener that doesn't work? A can't opener.</p>
-  <p>
-    While funny, a "can't opener" is not a real thing, so there is no double meaning. The play on
-    words is with "can" vs "can't" giving an unexpected but satisfying punch line. Contrast that
-    with this joke and pun:
+  <p class="card">Fun fact: Another word for pun is paronomasia</p>
+  <p class="card">
+    There are recorded instances of puns being used that are more than 4000 years old
   </p>
-  <p>I don't trust staircases. They're always up to something.</p>
-  <p>
-    Here "up to something" has two meanings, one being that they are up to no good/mischief, the
-    other being that staircases literally go up to something like another floor or room. That double
-    meaning makes this joke a valid pun.
-  </p>
+</div>
+
+<app-container class="difference-block">
+  <div class="text-block">
+    <h3 class="difference-header">Difference Between Jokes and Puns</h3>
+
+    <p>
+      A common misunderstanding about puns is that there is a difference between a joke and a pun.
+      All puns are jokes, but not all jokes are puns. A pun requires a double meaning of a word or
+      phrase. For example, here is a joke that is not a pun:
+    </p>
+
+    <div style="width: 100%">
+      <p style="width: 100%">What do you call a can opener that doesn't work? A can't opener.</p>
+    </div>
+    <p>
+      While funny, a "can't opener" is not a real thing, so there is no double meaning. The play on
+      words is with "can" vs "can't" giving an unexpected but satisfying punch line. Contrast that
+      with this joke and pun:
+    </p>
+    <p style="align-self: stretch">I don't trust staircases. They're always up to something.</p>
+    <p>
+      Here "up to something" has two meanings, one being that they are up to no good/mischief, the
+      other being that staircases literally go up to something like another floor or room. That
+      double meaning makes this joke a valid pun.
+    </p>
+  </div>
 </app-container>

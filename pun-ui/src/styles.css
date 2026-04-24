@@ -96,11 +96,39 @@ p {
   font-size: var(--font-size-xl);
 }
 
+/* Style Classes */
+.bg-dark {
+  background-color: var(--color-blue-950);
+}
+
 /* Custom Classes */
 .text-block {
   display: flex;
+  flex-direction: column;
+  width: 100%;
   font-weight: 600;
+  gap: 1.5rem;
+}
+
+.card-list {
+  display: flex;
+  margin: 0 auto;
+  padding: 0 0 var(--spacing-20);
+  max-width: var(--wide-max-width);
+  gap: var(--spacing-16);
+}
+
+.card {
+  flex: 1;
+  padding: var(--spacing-12) var(--spacing-16);
+  color: var(--color-blue-50);
   text-align: center;
-  gap: 1rem;
-  padding-top: 1rem;
+  border-radius: var(--border-radius);
+  max-width: 580px;
+  background-color: var(--color-blue-950);
+}
+
+.card-light {
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-950);
 }
