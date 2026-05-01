@@ -96,12 +96,30 @@ p {
   font-size: var(--font-size-xl);
 }
 
+dt {
+  margin: 1.5rem 0 0;
+  font-size: var(--font-size-xl);
+}
+
+dd {
+  font-size: var(--font-size-lg);
+  font-weight: lighter;
+  margin-left: 2rem;
+  margin-top: 0.4rem;
+}
+
 /* Style Classes */
 .bg-dark {
   background-color: var(--color-blue-950);
+  color: var(--color-blue-50);
 }
 
 /* Custom Classes */
+.text-header {
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
 .text-block {
   display: flex;
   flex-direction: column;

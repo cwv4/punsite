@@ -1,9 +1,7 @@
 import { Component, input } from '@angular/core';
-import { Container } from '@shared/components/container/container';
 
 @Component({
   selector: 'app-hero',
-  imports: [Container],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
