@@ -11,12 +11,17 @@
     justify-content: space-evenly;
 }
 
-.footer-container img {
+.footer-img-container {
     flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-img {
     display: block;
     width: auto;
-    object-fit: contain;
-    max-height: 2.5rem;
+    height: 2.5rem;
+    max-width: 100%;
 }
 
 .footer-nav {
