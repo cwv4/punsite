@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // @ts-check
 const eslint = require('@eslint/js');
 const { defineConfig } = require('eslint/config');

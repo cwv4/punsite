@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // @ts-check
 const { execSync } = require('node:child_process');
 const { readFileSync } = require('node:fs');
