@@ -5,6 +5,12 @@
     "trailingComma": "all",
     "overrides": [
         {
+            "files": "*.json",
+            "options": {
+                "tabWidth": 2
+            }
+        },
+        {
             "files": "*.html",
             "options": {
                 "parser": "angular"
