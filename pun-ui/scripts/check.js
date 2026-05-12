@@ -85,7 +85,7 @@ if (Object.keys(violations).length === 0) {
   console.log(SEP);
   for (const [key, output] of Object.entries(violations)) {
     console.log(`\n${Y}  [${key}]${X}`);
-    for (const line of output) {
+    for (const line of output.split('\n')) {
       console.log('    ' + line);
     }
   }
