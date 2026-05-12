@@ -1,5 +1,6 @@
 // @ts-check
 const { execSync } = require('node:child_process');
+const { readFileSync } = require('node:fs');
 
 const G = '\x1b[32m'; // green
 const R = '\x1b[31m'; // red
@@ -7,11 +8,13 @@ const Y = '\x1b[33m'; // yellow
 const X = '\x1b[0m'; // reset
 
 const SEP = '─'.repeat(60);
+const DIV = '-'.repeat(100);
+const COVERAGE_SUMMARY = 'coverage/pun-ui/coverage-summary.json';
+const THRESHOLDS = { statements: 80, branches: 80, functions: 100, lines: 80 };
 const violations = {};
-let coverageLines = [];
 
 function step(label) {
-  process.stdout.write(`  ${label.padEnd(24)}`);
+  process.stdout.write(`  ${label.padEnd(20)}`);
 }
 
 function run(cmd) {
@@ -24,43 +27,56 @@ function run(cmd) {
 }
 
 // ── Prettier ──────────────────────────────────────────────────────────────────
-step('Running prettier...');
+step('prettier');
 const prettier = run('npx prettier --write .');
 if (prettier.ok) {
-  console.log(`${G}done${X}`);
+  console.log(`${G}pass${X}`);
 } else {
   console.log(`${R}FAILED${X}`);
   violations['prettier'] = prettier.output;
 }
 
 // ── ng lint ───────────────────────────────────────────────────────────────────
-step('Running ng lint...');
+step('ng lint');
 const lint = run('npx ng lint --fix');
 if (lint.ok) {
-  console.log(`${G}done${X}`);
+  console.log(`${G}pass${X}`);
 } else {
   console.log(`${R}FAILED${X}`);
   violations['ng lint'] = lint.output;
 }
 
 // ── stylelint ─────────────────────────────────────────────────────────────────
-step('Running stylelint...');
+step('stylelint');
 const style = run('npx stylelint "**/*.css"');
 if (style.ok) {
-  console.log(`${G}done${X}`);
+  console.log(`${G}pass${X}`);
 } else {
   console.log(`${R}FAILED${X}`);
   violations['stylelint'] = style.output;
 }
 
 // ── ng test ───────────────────────────────────────────────────────────────────
-step('Running ng test...');
-const test = run('npx ng test --watch=false');
+step('ng test');
+const test = run('npx ng test --watch=false --coverage');
 if (test.ok) {
-  console.log(`${G}done${X}`);
-  coverageLines = test.output
-    .split('\n')
-    .filter((l) => /(Stmts|Branch|Funcs|Lines|File\s+\|)/.test(l) || /[-─]{5,}/.test(l));
+  console.log(`${G}pass${X}`);
+
+  step('  test coverage');
+  try {
+    const { total } = JSON.parse(readFileSync(COVERAGE_SUMMARY, 'utf8'));
+    const failures = Object.entries(THRESHOLDS)
+      .filter(([key, min]) => total[key].pct < min)
+      .map(([key, min]) => `${key}: ${total[key].pct.toFixed(1)}% (need ${min}%)`);
+    if (failures.length === 0) {
+      console.log(`${G}pass${X}`);
+    } else {
+      console.log(`${R}FAILED${X}`);
+      violations['test coverage'] = failures.join('\n');
+    }
+  } catch {
+    console.log(`${Y}skip (no coverage data)${X}`);
+  }
 } else {
   console.log(`${R}FAILED${X}`);
   violations['ng test'] = test.output;
@@ -73,17 +89,12 @@ console.log(SEP);
 if (Object.keys(violations).length === 0) {
   console.log(`${G}  ALL CHECKS PASSED${X}`);
   console.log(SEP);
-  if (coverageLines.length > 0) {
-    console.log('\n  Coverage:');
-    for (const line of coverageLines) {
-      console.log('  ' + line);
-    }
-  }
 } else {
   const count = Object.keys(violations).length;
   console.log(`${R}  CHECKS FAILED  (${count} check(s) with issues)${X}`);
   console.log(SEP);
   for (const [key, output] of Object.entries(violations)) {
+    console.log(DIV);
     console.log(`\n${Y}  [${key}]${X}`);
     for (const line of output.split('\n')) {
       console.log('    ' + line);
