@@ -1,38 +1,38 @@
 :host {
-  display: block;
-  background-color: var(--color-gray-400);
+    display: block;
+    background-color: var(--color-gray-400);
 }
 
 .footer-container {
-  display: flex;
-  padding: var(--spacing-4) 0;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-evenly;
+    display: flex;
+    padding: var(--spacing-4) 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
 }
 
 .footer-container img {
-  flex: 1;
-  display: block;
-  width: auto;
-  object-fit: contain;
-  max-height: 2.5rem;
+    flex: 1;
+    display: block;
+    width: auto;
+    object-fit: contain;
+    max-height: 2.5rem;
 }
 
 .footer-nav {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .footer-link {
-  padding: var(--spacing-1) 0;
+    padding: var(--spacing-1) 0;
 }
 
 .copyright-text {
-  display: flex;
-  justify-content: center;
-  padding: var(--spacing-4) 0;
-  font-size: var(--font-size-xs);
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-4) 0;
+    font-size: var(--font-size-xs);
 }

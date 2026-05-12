@@ -14,72 +14,72 @@ const THRESHOLDS = { statements: 80, branches: 80, functions: 100, lines: 80 };
 const violations = {};
 
 function step(label) {
-  process.stdout.write(`  ${label.padEnd(20)}`);
+    process.stdout.write(`  ${label.padEnd(20)}`);
 }
 
 function run(cmd) {
-  try {
-    const output = execSync(cmd, { encoding: 'utf8', stdio: 'pipe' });
-    return { ok: true, output };
-  } catch (err) {
-    return { ok: false, output: (err.stdout + err.stderr).trim() };
-  }
+    try {
+        const output = execSync(cmd, { encoding: 'utf8', stdio: 'pipe' });
+        return { ok: true, output };
+    } catch (err) {
+        return { ok: false, output: (err.stdout + err.stderr).trim() };
+    }
 }
 
 // ── Prettier ──────────────────────────────────────────────────────────────────
 step('prettier');
 const prettier = run('npx prettier --write .');
 if (prettier.ok) {
-  console.log(`${G}pass${X}`);
+    console.log(`${G}pass${X}`);
 } else {
-  console.log(`${R}FAILED${X}`);
-  violations['prettier'] = prettier.output;
+    console.log(`${R}FAILED${X}`);
+    violations['prettier'] = prettier.output;
 }
 
 // ── ng lint ───────────────────────────────────────────────────────────────────
 step('ng lint');
 const lint = run('npx ng lint --fix');
 if (lint.ok) {
-  console.log(`${G}pass${X}`);
+    console.log(`${G}pass${X}`);
 } else {
-  console.log(`${R}FAILED${X}`);
-  violations['ng lint'] = lint.output;
+    console.log(`${R}FAILED${X}`);
+    violations['ng lint'] = lint.output;
 }
 
 // ── stylelint ─────────────────────────────────────────────────────────────────
 step('stylelint');
 const style = run('npx stylelint "**/*.css"');
 if (style.ok) {
-  console.log(`${G}pass${X}`);
+    console.log(`${G}pass${X}`);
 } else {
-  console.log(`${R}FAILED${X}`);
-  violations['stylelint'] = style.output;
+    console.log(`${R}FAILED${X}`);
+    violations['stylelint'] = style.output;
 }
 
 // ── ng test ───────────────────────────────────────────────────────────────────
 step('ng test');
 const test = run('npx ng test --watch=false --coverage');
 if (test.ok) {
-  console.log(`${G}pass${X}`);
+    console.log(`${G}pass${X}`);
 
-  step('  test coverage');
-  try {
-    const { total } = JSON.parse(readFileSync(COVERAGE_SUMMARY, 'utf8'));
-    const failures = Object.entries(THRESHOLDS)
-      .filter(([key, min]) => total[key].pct < min)
-      .map(([key, min]) => `${key}: ${total[key].pct.toFixed(1)}% (need ${min}%)`);
-    if (failures.length === 0) {
-      console.log(`${G}pass${X}`);
-    } else {
-      console.log(`${R}FAILED${X}`);
-      violations['test coverage'] = failures.join('\n');
+    step(' test coverage');
+    try {
+        const { total } = JSON.parse(readFileSync(COVERAGE_SUMMARY, 'utf8'));
+        const failures = Object.entries(THRESHOLDS)
+            .filter(([key, min]) => total[key].pct < min)
+            .map(([key, min]) => `${key}: ${total[key].pct.toFixed(1)}% (need ${min}%)`);
+        if (failures.length === 0) {
+            console.log(`${G}pass${X}`);
+        } else {
+            console.log(`${R}FAILED${X}`);
+            violations['test coverage'] = failures.join('\n');
+        }
+    } catch {
+        console.log(`${Y}skip (no coverage data)${X}`);
     }
-  } catch {
-    console.log(`${Y}skip (no coverage data)${X}`);
-  }
 } else {
-  console.log(`${R}FAILED${X}`);
-  violations['ng test'] = test.output;
+    console.log(`${R}FAILED${X}`);
+    violations['ng test'] = test.output;
 }
 
 // ── Report ────────────────────────────────────────────────────────────────────
@@ -87,18 +87,18 @@ console.log('');
 console.log(SEP);
 
 if (Object.keys(violations).length === 0) {
-  console.log(`${G}  ALL CHECKS PASSED${X}`);
-  console.log(SEP);
+    console.log(`${G}  ALL CHECKS PASSED${X}`);
+    console.log(SEP);
 } else {
-  const count = Object.keys(violations).length;
-  console.log(`${R}  CHECKS FAILED  (${count} check(s) with issues)${X}`);
-  console.log(SEP);
-  for (const [key, output] of Object.entries(violations)) {
-    console.log(DIV);
-    console.log(`\n${Y}  [${key}]${X}`);
-    for (const line of output.split('\n')) {
-      console.log('    ' + line);
+    const count = Object.keys(violations).length;
+    console.log(`${R}  CHECKS FAILED  (${count} check(s) with issues)${X}`);
+    console.log(SEP);
+    for (const [key, output] of Object.entries(violations)) {
+        console.log(DIV);
+        console.log(`\n${Y}  [${key}]${X}`);
+        for (const line of output.split('\n')) {
+            console.log('    ' + line);
+        }
     }
-  }
-  console.log('');
+    console.log('');
 }

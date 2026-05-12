@@ -1,32 +1,32 @@
 {
-  "extends": ["stylelint-config-standard"],
-  "plugins": ["stylelint-order"],
-  "rules": {
-    "order/properties-order": [
-      "display",
-      "position",
-      "top",
-      "right",
-      "bottom",
-      "left",
-      "z-index",
-      "width",
-      "height",
-      "margin",
-      "padding",
-      "border",
-      "font-size",
-      "font-weight",
-      "color",
-      "line-height",
-      "text-align",
-      "background",
-      "box-shadow",
-      "opacity",
-      "border-radius",
-      "cursor",
-      "transition",
-      "animation"
-    ]
-  }
+    "extends": ["stylelint-config-standard"],
+    "plugins": ["stylelint-order"],
+    "rules": {
+        "order/properties-order": [
+            "display",
+            "position",
+            "top",
+            "right",
+            "bottom",
+            "left",
+            "z-index",
+            "width",
+            "height",
+            "margin",
+            "padding",
+            "border",
+            "font-size",
+            "font-weight",
+            "color",
+            "line-height",
+            "text-align",
+            "background",
+            "box-shadow",
+            "opacity",
+            "border-radius",
+            "cursor",
+            "transition",
+            "animation"
+        ]
+    }
 }

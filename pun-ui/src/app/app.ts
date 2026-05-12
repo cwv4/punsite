@@ -5,8 +5,8 @@ import { Home } from '@features/home/home';
 import { Learn } from '@features/learn/learn';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.html',
-  imports: [Header, Footer, Home, Learn],
+    selector: 'app-root',
+    templateUrl: './app.html',
+    imports: [Header, Footer, Home, Learn],
 })
 export class App {}
