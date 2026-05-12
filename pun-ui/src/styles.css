@@ -109,6 +109,10 @@ dd {
 }
 
 /* Style Classes */
+.unselectable {
+    user-select: none;
+}
+
 .bg-dark {
     background-color: var(--color-blue-950);
     color: var(--color-blue-50);
