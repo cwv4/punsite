@@ -130,9 +130,7 @@ dd {
 
 .card-list {
   display: flex;
-  margin: 0 auto;
   padding: 0 0 var(--spacing-20);
-  max-width: var(--wide-max-width);
   gap: var(--spacing-16);
 }
 
