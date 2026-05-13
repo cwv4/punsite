@@ -31,8 +31,19 @@
     align-items: center;
 }
 
-.footer-link {
+a.footer-link {
     padding: var(--spacing-1) 0;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+a.footer-link:hover {
+    color: var(--color-blue-900);
+}
+
+a.footer-link:active {
+    color: var(--color-blue-800);
 }
 
 .copyright-text {

@@ -1,16 +1,18 @@
 <div class="footer-container">
     <div class="footer-img-container">
-        <img
-            class="footer-img"
-            alt="website logo"
-            ngSrc="website-logo.png"
-            width="1123"
-            height="409"
-        />
+        <a routerLink="home">
+            <img
+                class="footer-img"
+                alt="website logo"
+                ngSrc="website-logo.png"
+                width="1123"
+                height="409"
+            />
+        </a>
     </div>
     <div class="footer-nav">
-        <a class="footer-link">Home</a>
-        <a class="footer-link">Page</a>
+        <a class="footer-link" routerLink="home">Home</a>
+        <a class="footer-link" routerLink="learn">Learn</a>
     </div>
 </div>
 <p class="copyright-text">&#169; 2026 Caleb Warner</p>
