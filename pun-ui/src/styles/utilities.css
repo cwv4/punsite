@@ -1,0 +1,21 @@
+.unselectable {
+    user-select: none;
+}
+
+.bg-dark {
+    background-color: var(--color-blue-950);
+    color: var(--color-blue-50);
+}
+
+.text-header {
+    padding-bottom: 2rem;
+    text-align: center;
+}
+
+.text-block {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-weight: 600;
+    gap: 1.5rem;
+}
