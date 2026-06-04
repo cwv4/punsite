@@ -47,6 +47,7 @@
 
     /* Layout */
     --border-radius: 1rem;
+    --card-max-width: 580px;
     --content-max-width: clamp(320px, 90vw, 960px);
     --wide-max-width: clamp(320px, 90vw, 1280px);
 }

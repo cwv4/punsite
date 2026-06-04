@@ -1,5 +1,5 @@
 .header-base {
-    height: 5rem;
+    height: var(--spacing-20);
     padding: var(--spacing-4) 0;
     color: var(--color-blue-50);
     background: linear-gradient(165deg, var(--color-blue-950), var(--color-blue-800));
@@ -46,14 +46,14 @@
     flex-direction: row;
     justify-content: space-around;
     height: 100%;
-    max-height: 3rem;
+    max-height: var(--spacing-12);
     padding: 0 var(--spacing-16) 0 var(--spacing-12);
 }
 
 .nav-logo img {
     display: block;
     width: auto;
-    height: 3rem;
+    height: var(--spacing-12);
 }
 
 .hamburger-button {

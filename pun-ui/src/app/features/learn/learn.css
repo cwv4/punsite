@@ -1,7 +1,7 @@
 .difference-block {
-    padding-top: 1rem;
+    padding-top: var(--spacing-4);
 }
 
 .pun-type-header {
-    margin-top: 3rem;
+    margin-top: var(--spacing-12);
 }

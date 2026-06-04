@@ -20,7 +20,7 @@
 .footer-img {
     display: block;
     width: auto;
-    height: 2.5rem;
+    height: var(--spacing-10);
     max-width: 100%;
 }
 
