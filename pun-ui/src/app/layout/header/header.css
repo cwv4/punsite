@@ -7,6 +7,9 @@
 }
 
 .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     height: 100%;
 }
 
@@ -18,13 +21,16 @@
     list-style: none;
 }
 
-a.nav-item {
+.nav-item-wide {
+    display: none;
+}
+
+.nav-item {
     padding: 0 var(--spacing-6);
     font-size: var(--font-size-2xl);
     font-weight: 700;
     text-decoration: none;
     color: inherit;
-    cursor: pointer;
 }
 
 .nav-item:hover {
@@ -48,4 +54,29 @@ a.nav-item {
     display: block;
     width: auto;
     height: 3rem;
+}
+
+.hamburger-button {
+    display: block;
+    padding: 0 var(--spacing-6);
+    border: none;
+    background: none;
+}
+
+.hamburger-line {
+    display: block;
+    width: var(--spacing-8);
+    height: var(--spacing-1);
+    margin: 0.4rem 0;
+    background: var(--color-blue-50);
+}
+
+@media (width >= 768px) {
+    .nav-item-wide {
+        display: block;
+    }
+
+    .hamburger-button {
+        display: none;
+    }
 }
