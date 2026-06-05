@@ -1,3 +1,12 @@
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .bg-dark {
     background-color: var(--color-blue-950);
     color: var(--color-blue-50);
@@ -12,6 +21,6 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    font-weight: 600;
+    font-weight: bold;
     gap: var(--spacing-6);
 }

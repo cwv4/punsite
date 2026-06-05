@@ -21,14 +21,33 @@
     list-style: none;
 }
 
-.nav-item-wide {
+.nav-logo {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    height: 100%;
+    max-height: var(--spacing-12);
+    padding: 0 var(--spacing-16) 0 var(--spacing-12);
+}
+
+.nav-logo a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-logo img {
+    display: block;
+    width: auto;
+    height: var(--spacing-12);
+}
+
+.nav-item-desktop {
     display: none;
 }
 
 .nav-item {
     padding: 0 var(--spacing-6);
     font-size: var(--font-size-2xl);
-    font-weight: 700;
+    font-weight: bold;
     text-decoration: none;
     color: inherit;
 }
@@ -39,21 +58,6 @@
 
 .nav-item:active {
     color: var(--color-blue-200);
-}
-
-.nav-logo {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    height: 100%;
-    max-height: var(--spacing-12);
-    padding: 0 var(--spacing-16) 0 var(--spacing-12);
-}
-
-.nav-logo img {
-    display: block;
-    width: auto;
-    height: var(--spacing-12);
 }
 
 .hamburger-button {
@@ -71,8 +75,82 @@
     background: var(--color-blue-50);
 }
 
+.mobile-menu-backdrop {
+    display: none;
+    position: fixed;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: default;
+    font: inherit;
+}
+
+.mobile-nav-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 10;
+    width: var(--mobile-nav-menu-width);
+    height: 100%;
+    background: var(--color-gray-50);
+    box-shadow: 0 0 var(--spacing-3) rgb(0 0 0 / 50%);
+    transition: right 0.3s ease-in-out;
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: var(--spacing-20);
+    padding: var(--spacing-4) 0;
+}
+
+.hamburger-line-dark {
+    background: var(--color-blue-900);
+}
+
+.mobile-menu-divider-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mobile-menu-divider {
+    display: block;
+    width: 90%;
+    height: 5px;
+    background-color: var(--color-gray-950);
+    border-radius: var(--border-radius);
+    transform: translate(0, -50%);
+}
+
+.mobile-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: var(--spacing-4);
+    align-items: center;
+    padding: var(--spacing-4) 0;
+}
+
+.mobile-nav-item {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-nav-item:active {
+    color: var(--color-blue-600);
+}
+
+.show-mobile-menu {
+    display: block;
+}
+
 @media (width >= 768px) {
-    .nav-item-wide {
+    .nav-item-desktop {
         display: block;
     }
 

@@ -2,18 +2,54 @@
     <nav class="nav-container">
         <ul class="nav-list">
             <li class="nav-logo">
-                <a routerLink="home">
+                <a routerLink="home" (click)="closeMobileMenu()">
                     <img alt="website logo" ngSrc="website-logo.png" width="1123" height="409" />
                 </a>
             </li>
-            <li class="nav-item-wide"><a class="nav-item" routerLink="home">Home</a></li>
-            <li class="nav-item-wide"><a class="nav-item" routerLink="learn">Learn</a></li>
+            <li class="nav-item-desktop"><a class="nav-item" routerLink="home">Home</a></li>
+            <li class="nav-item-desktop"><a class="nav-item" routerLink="learn">Learn</a></li>
         </ul>
-
-        <button type="button" class="hamburger-button" aria-label="Open navigation menu">
+        <button
+            type="button"
+            class="hamburger-button"
+            aria-label="Open navigation menu"
+            (click)="openMobileMenu()"
+        >
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
         </button>
     </nav>
+</div>
+
+<button
+    class="mobile-menu-backdrop"
+    [class.show-mobile-menu]="isMobileMenuOpen()"
+    (click)="closeMobileMenu()"
+>
+    <span class="visually-hidden">Close Menu</span>
+</button>
+
+<div class="mobile-nav-panel" [class.show-mobile-menu]="isMobileMenuOpen()">
+    <div class="mobile-menu-header">
+        <button
+            type="button"
+            class="hamburger-button"
+            aria-label="Close navigation menu"
+            (click)="closeMobileMenu()"
+        >
+            <span class="hamburger-line hamburger-line-dark"></span>
+            <span class="hamburger-line hamburger-line-dark"></span>
+            <span class="hamburger-line hamburger-line-dark"></span>
+        </button>
+    </div>
+    <div class="mobile-menu-divider-wrapper">
+        <span class="mobile-menu-divider"></span>
+    </div>
+    <div class="mobile-menu">
+        <a class="mobile-nav-item nav-item" routerLink="home" (click)="closeMobileMenu()"> Home </a>
+        <a class="mobile-nav-item nav-item" routerLink="learn" (click)="closeMobileMenu()">
+            Learn
+        </a>
+    </div>
 </div>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -8,4 +8,14 @@ import { RouterLink } from '@angular/router';
     templateUrl: './header.html',
     styleUrl: './header.css',
 })
-export class Header {}
+export class Header {
+    protected isMobileMenuOpen = signal<boolean>(false);
+
+    openMobileMenu(): void {
+        this.isMobileMenuOpen.set(true);
+    }
+
+    closeMobileMenu(): void {
+        this.isMobileMenuOpen.set(false);
+    }
+}

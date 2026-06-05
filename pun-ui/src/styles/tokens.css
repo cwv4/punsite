@@ -37,6 +37,7 @@
     /* Spacing */
     --spacing-1: 0.25rem;
     --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
     --spacing-4: 1rem;
     --spacing-6: 1.5rem;
     --spacing-8: 2rem;
@@ -50,4 +51,11 @@
     --card-max-width: 580px;
     --content-max-width: clamp(320px, 90vw, 960px);
     --wide-max-width: clamp(320px, 90vw, 1280px);
+    --mobile-nav-menu-width: clamp(200px, 50%, 425px);
+
+    /* Breakpoints
+       mobile:  default (< 768px)
+       tablet:  >= 768px
+       desktop: >= 1024px
+    */
 }
