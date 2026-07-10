@@ -153,6 +153,10 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+.mobile-nav-item:hover {
+    color: var(--color-blue-700);
+}
+
 .mobile-nav-item:active {
     color: var(--color-blue-600);
 }
