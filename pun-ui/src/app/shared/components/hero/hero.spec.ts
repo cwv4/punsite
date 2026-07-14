@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { Hero } from './hero';
 
 describe('Hero', () => {
@@ -20,29 +19,47 @@ describe('Hero', () => {
         expect(component).toBeTruthy();
     });
 
-    describe('Inputs', () => {
-        describe('heading', () => {
-            it('should exist', () => {
-                expect(component.heading()).toBe('Punsite');
-            });
-
-            it('should change on input', () => {
-                fixture.componentRef.setInput('heading', 'Test Heading');
-
-                expect(component.heading()).toBe('Test Heading');
-            });
+    describe('heading', () => {
+        it('should be Punsite by default', () => {
+            expect(component.heading()).toBe('Punsite');
         });
 
-        describe('subheading', () => {
-            it('should exist', () => {
-                expect(component.subheading()).toBe('');
-            });
+        it('should change on input', () => {
+            fixture.componentRef.setInput('heading', 'My Heading');
 
-            it('should change on input', () => {
-                fixture.componentRef.setInput('subheading', 'Test Subheading');
+            expect(component.heading()).toBe('My Heading');
+        });
 
-                expect(component.subheading()).toBe('Test Subheading');
-            });
+        it('should reflect heading value on DOM', () => {
+            fixture.componentRef.setInput('heading', 'My Other Heading');
+
+            fixture.detectChanges();
+
+            expect(fixture.nativeElement.querySelector('.heading').innerHTML).toBe(
+                'My Other Heading',
+            );
+        });
+    });
+
+    describe('subheading', () => {
+        it('should be empty by default', () => {
+            expect(component.subheading()).toBe('');
+        });
+
+        it('should change on input', () => {
+            fixture.componentRef.setInput('subheading', 'My Subheading');
+
+            expect(component.subheading()).toBe('My Subheading');
+        });
+
+        it('should reflect subheading value on DOM', () => {
+            fixture.componentRef.setInput('subheading', 'My Subheading');
+
+            fixture.detectChanges();
+
+            expect(fixture.nativeElement.querySelector('.subheading').innerHTML).toBe(
+                'My Subheading',
+            );
         });
     });
 });
