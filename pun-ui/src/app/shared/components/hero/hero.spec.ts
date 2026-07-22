@@ -46,6 +46,14 @@ describe('Hero', () => {
             expect(component.subheading()).toBe('');
         });
 
+        it('should not exist when empty', () => {
+            fixture.componentRef.setInput('subheading', '');
+
+            fixture.detectChanges();
+
+            expect(fixture.nativeElement.querySelector('h2')).toBeFalsy();
+        });
+
         it('should change on input', () => {
             fixture.componentRef.setInput('subheading', 'My Subheading');
 
