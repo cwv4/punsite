@@ -34,27 +34,33 @@ describe('NavigationService', () => {
         it('should filter for desktop-header', () => {
             const result = service.navForPlacement('desktop-header');
 
-            expect(result[0].id).toBe('a');
-            expect(result[0].label).toBe('A');
-            expect(result[0].route).toBe('/a');
+            const firstNavItem = result[0];
+
+            expect(firstNavItem.id).toBe('a');
+            expect(firstNavItem.label).toBe('A');
+            expect(firstNavItem.route).toBe('/a');
             expect(result[1]).toBeUndefined();
         });
 
         it('should filter for mobile-header', () => {
             const result = service.navForPlacement('mobile-header');
 
-            expect(result[0].id).toBe('b');
-            expect(result[0].label).toBe('B');
-            expect(result[0].route).toBe('/b');
+            const firstNavItem = result[0];
+
+            expect(firstNavItem.id).toBe('b');
+            expect(firstNavItem.label).toBe('B');
+            expect(firstNavItem.route).toBe('/b');
             expect(result[1]).toBeUndefined();
         });
 
         it('should filter for footer', () => {
             const result = service.navForPlacement('footer');
 
-            expect(result[0].id).toBe('c');
-            expect(result[0].label).toBe('C');
-            expect(result[0].route).toBe('/c');
+            const firstNavItem = result[0];
+
+            expect(firstNavItem.id).toBe('c');
+            expect(firstNavItem.label).toBe('C');
+            expect(firstNavItem.route).toBe('/c');
             expect(result[1]).toBeUndefined();
         });
     });

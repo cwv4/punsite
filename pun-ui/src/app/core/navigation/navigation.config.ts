@@ -1,7 +1,9 @@
 import { NavItem } from './navigation.model';
 import { InjectionToken } from '@angular/core';
 
-export const NAV_ITEMS_TOKEN = new InjectionToken<readonly NavItem[]>('NAV_ITEMS');
+export const NAV_ITEMS_TOKEN = new InjectionToken<readonly NavItem[]>('NAV_ITEMS', {
+    factory: (): NavItem[] => [],
+});
 
 export const NAV_ITEMS: readonly NavItem[] = [
     {

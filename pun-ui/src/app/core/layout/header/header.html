@@ -1,13 +1,16 @@
 <div class="header-base">
     <nav class="nav-container">
-        <ul class="nav-list">
+        <ul class="nav-list" data-testid="desktop-nav-list">
             <li class="nav-logo">
-                <a routerLink="home" (click)="closeMobileMenu()">
+                <a routerLink="/home" (click)="closeMobileMenu()">
                     <img alt="website logo" ngSrc="website-logo.png" width="1123" height="409" />
                 </a>
             </li>
-            <li class="nav-item-desktop"><a class="nav-item" routerLink="home">Home</a></li>
-            <li class="nav-item-desktop"><a class="nav-item" routerLink="learn">Learn</a></li>
+            @for (navItem of desktopNavItems; track navItem.id) {
+                <li class="nav-item-desktop">
+                    <a class="nav-item" [routerLink]="navItem.route">{{ navItem.label }}</a>
+                </li>
+            }
         </ul>
         <button
             type="button"
@@ -46,8 +49,14 @@
     <div class="mobile-menu-divider-wrapper">
         <span class="mobile-menu-divider"></span>
     </div>
-    <div class="mobile-menu">
-        <a class="mobile-nav-item nav-item" routerLink="home" (click)="closeMobileMenu()">Home</a>
-        <a class="mobile-nav-item nav-item" routerLink="learn" (click)="closeMobileMenu()">Learn</a>
+    <div class="mobile-menu" data-testid="mobile-nav-list">
+        @for (navItem of mobileNavItems; track navItem.id) {
+            <a
+                class="mobile-nav-item nav-item"
+                [routerLink]="navItem.route"
+                (click)="closeMobileMenu()"
+                >{{ navItem.label }}</a
+            >
+        }
     </div>
 </div>

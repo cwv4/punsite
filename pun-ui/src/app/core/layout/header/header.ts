@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { NavigationService } from '../../navigation/navigation-service';
 
 @Component({
     selector: 'app-header',
@@ -9,6 +10,11 @@ import { RouterLink } from '@angular/router';
     styleUrl: './header.css',
 })
 export class Header {
+    private readonly nav = inject(NavigationService);
+
+    readonly desktopNavItems = this.nav.navForPlacement('desktop-header');
+    readonly mobileNavItems = this.nav.navForPlacement('mobile-header');
+
     protected isMobileMenuOpen = signal<boolean>(false);
 
     openMobileMenu(): void {
