@@ -51,38 +51,36 @@ describe('Header', () => {
 
     describe('desktop menu', () => {
         it('should have nav data', () => {
+            expect(component.desktopNavItems.length).toBe(2);
+
             const firstNavItem = component.desktopNavItems[0];
             const secondNavItem = component.desktopNavItems[1];
 
             expect(firstNavItem.id).toBe('a');
             expect(firstNavItem.label).toBe('A');
             expect(firstNavItem.route).toBe('/a');
+
             expect(secondNavItem.id).toBe('b');
             expect(secondNavItem.label).toBe('B');
             expect(secondNavItem.route).toBe('/b');
-            expect(component.desktopNavItems[2]).toBeUndefined();
         });
 
         it('should render nav items', () => {
-            const optionalRenderedNavList = nativeElement.querySelector(
-                '[data-testid="desktop-nav-list"]',
-            );
+            const links = nativeElement.querySelectorAll('[data-testid="desktop-nav-list"] a');
 
-            expect(optionalRenderedNavList).toBeTruthy();
-            const renderedNavList = optionalRenderedNavList as HTMLElement;
-
-            const links = renderedNavList.querySelectorAll('a');
+            expect(links.length).toBe(3);
 
             const homeImage = links[0];
             const firstLink = links[1];
             const secondLink = links[2];
 
             expect(homeImage.getAttribute('href')).toBe('/home');
-            expect(firstLink.innerHTML).toBe('A');
+
+            expect(firstLink.textContent).toBe('A');
             expect(firstLink.getAttribute('href')).toBe('/a');
-            expect(secondLink.innerHTML).toBe('B');
+
+            expect(secondLink.textContent).toBe('B');
             expect(secondLink.getAttribute('href')).toBe('/b');
-            expect(links[3]).toBeUndefined();
         });
     });
 
@@ -109,6 +107,8 @@ describe('Header', () => {
         });
 
         it('should have nav data', () => {
+            expect(component.mobileNavItems.length).toBe(2);
+
             const firstNavItem = component.mobileNavItems[0];
             const secondNavItem = component.mobileNavItems[1];
 
@@ -119,28 +119,21 @@ describe('Header', () => {
             expect(secondNavItem.id).toBe('d');
             expect(secondNavItem.label).toBe('D');
             expect(secondNavItem.route).toBe('/d');
-
-            expect(component.desktopNavItems[2]).toBeUndefined();
         });
 
         it('should render the nav items', () => {
-            const optionalRenderedNavList = nativeElement.querySelector(
-                '[data-testid="mobile-nav-list"]',
-            );
+            const links = nativeElement.querySelectorAll('[data-testid="mobile-nav-list"] a');
 
-            expect(optionalRenderedNavList).toBeTruthy();
-            const renderedNavList = optionalRenderedNavList as HTMLElement;
-
-            const links = renderedNavList.querySelectorAll('a');
+            expect(links.length).toBe(2);
 
             const firstLink = links[0];
             const secondLink = links[1];
 
-            expect(firstLink.innerHTML).toBe('C');
+            expect(firstLink.textContent).toBe('C');
             expect(firstLink.getAttribute('href')).toBe('/c');
-            expect(secondLink.innerHTML).toBe('D');
+
+            expect(secondLink.textContent).toBe('D');
             expect(secondLink.getAttribute('href')).toBe('/d');
-            expect(links[2]).toBeUndefined();
         });
     });
 });

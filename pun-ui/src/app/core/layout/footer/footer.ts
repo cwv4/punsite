@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { NavigationService } from '@core/navigation/navigation-service';
 
 @Component({
     selector: 'app-footer',
@@ -8,4 +9,8 @@ import { RouterLink } from '@angular/router';
     templateUrl: './footer.html',
     styleUrl: './footer.css',
 })
-export class Footer {}
+export class Footer {
+    private readonly nav = inject(NavigationService);
+
+    readonly navItems = this.nav.navForPlacement('footer');
+}

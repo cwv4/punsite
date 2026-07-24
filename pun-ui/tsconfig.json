@@ -16,6 +16,7 @@
     "module": "preserve",
     "baseUrl": "src",
     "paths": {
+      "@core/*": ["app/core/*"],
       "@layout/*": ["app/core/layout/*"],
       "@features/*": ["app/features/*"],
       "@shared/*": ["app/shared/*"]

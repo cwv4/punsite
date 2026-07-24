@@ -10,9 +10,10 @@
             />
         </a>
     </div>
-    <div class="footer-nav">
-        <a class="footer-link" routerLink="home">Home</a>
-        <a class="footer-link" routerLink="learn">Learn</a>
+    <div class="footer-nav" data-testid="footer-nav-list">
+        @for (navItem of navItems; track navItem.id) {
+            <a class="footer-link" [routerLink]="navItem.route">{{ navItem.label }}</a>
+        }
     </div>
 </div>
 <p class="copyright-text">&#169; 2026 Caleb Warner</p>
