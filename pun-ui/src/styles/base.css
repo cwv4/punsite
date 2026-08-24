@@ -1,11 +1,11 @@
 * {
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
     box-sizing: border-box;
 }
 
 body {
+    font-family: Arial, sans-serif;
     background-color: var(--color-blue-50);
     color: var(--color-blue-950);
 }
@@ -17,14 +17,17 @@ img {
 
 h1 {
     font-size: var(--font-size-5xl);
+    font-weight: bold;
 }
 
 h2 {
     font-size: var(--font-size-4xl);
+    font-weight: bold;
 }
 
 h3 {
     font-size: var(--font-size-3xl);
+    font-weight: bold;
 }
 
 h4 {
