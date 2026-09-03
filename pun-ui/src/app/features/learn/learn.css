@@ -1,7 +1,3 @@
-.difference-block {
-    padding-top: var(--spacing-4);
-}
-
-.pun-type-header {
-    margin-top: var(--spacing-12);
+.subheading {
+    color: var(--color-blue-700);
 }

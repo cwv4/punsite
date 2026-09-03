@@ -3,39 +3,12 @@
     background-color: var(--color-gray-400);
 }
 
-.footer-container {
-    display: flex;
-    padding: var(--spacing-4) 0;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-}
-
-.footer-img-container {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
-
 .footer-img {
-    display: block;
-    width: auto;
-    height: var(--spacing-10);
-    max-width: 100%;
-}
-
-.footer-nav {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    height: 2.5rem;
 }
 
 a.footer-link {
-    padding: var(--spacing-1) 0;
-    text-decoration: none;
     color: inherit;
-    cursor: pointer;
 }
 
 a.footer-link:hover {
@@ -43,12 +16,9 @@ a.footer-link:hover {
 }
 
 a.footer-link:active {
-    color: var(--color-blue-800);
+    color: var(--color-blue-700);
 }
 
 .copyright-text {
-    display: flex;
-    justify-content: center;
-    padding: var(--spacing-4) 0;
     font-size: var(--font-size-xs);
 }

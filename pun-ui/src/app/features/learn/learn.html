@@ -1,24 +1,31 @@
-<app-container>
-    <app-hero [heading]="'Learn About Puns'" [subheading]="'What are puns anyway?'" />
-</app-container>
+<div class="container py-5 text-center">
+    <h1 class="pb-5">Learn About Puns</h1>
+    <h2 class="fs-3 subheading">What are puns anyway?</h2>
+</div>
 
-<app-container-wide>
-    <div class="card-list">
-        <p class="card">
+<div
+    class="container d-flex flex-column flex-lg-row gap-5 mb-5 pb-4 align-items-center align-items-lg-stretch"
+>
+    <div class="card p-5 rounded-4 text-center max-width-500 flex-1 bg-brand-dark text-brand-light">
+        <p class="m-0">
             According to Merriam-Webster, a pun is the (usually humorous) use of a word in such a
             way as to suggest two or more of its meanings or the meaning of another word similar in
             sound
         </p>
-        <p class="card">Fun fact: Another word for pun is paronomasia</p>
-        <p class="card">
+    </div>
+    <div class="card p-5 rounded-4 text-center max-width-500 flex-1 bg-brand-dark text-brand-light">
+        <p class="m-0">Fun fact: Another word for pun is paronomasia</p>
+    </div>
+    <div class="card p-5 rounded-4 text-center max-width-500 flex-1 bg-brand-dark text-brand-light">
+        <p class="m-0">
             There are recorded instances of puns being used that are more than 4000 years old
         </p>
     </div>
-</app-container-wide>
+</div>
 
-<app-container class="difference-block">
-    <div class="text-block">
-        <h3 class="text-header">Difference Between Jokes and Puns</h3>
+<div class="container">
+    <div class="d-flex flex-column gap-4 mb-5">
+        <h3 class="pb-4 text-center">Difference Between Jokes and Puns</h3>
 
         <p>
             A common misunderstanding about puns is that there is a difference between a joke and a
@@ -38,60 +45,66 @@
             That double meaning makes this joke a valid pun.
         </p>
     </div>
-</app-container>
+</div>
 
-<div class="bg-dark">
-    <app-container>
-        <div class="text-block">
-            <h3 class="text-header">Kinds of Puns</h3>
-            <p>In grammar, there are words to classify relationships that puns can have</p>
+<div class="bg-brand-dark text-brand-light pb-5">
+    <div class="container">
+        <div class="d-flex flex-column gap-4 fs-5">
+            <h3 class="pt-5 text-center">Kinds of Puns</h3>
+            <p>In grammar, there are words to classify relationships that words can have</p>
             <dl>
-                <dt style="margin-top: 0">A homophone is a pair of words that sound the same</dt>
-                <dd>Ex. knight & night</dd>
+                <dt>Homophone</dt>
+                <dd class="mt-2 ms-4">A pair of words that sound the same</dd>
+                <dd class="ms-4">Ex. knight & night</dd>
 
-                <dt>A homograph is a pair of words that are spelled the same</dt>
-                <dd>Ex. tear: to rip apart vs. a drop of liquid in the eye</dd>
+                <dt class="mt-4">Homograph</dt>
+                <dd class="mt-2 ms-4">A pair of words that are spelled the same</dd>
+                <dd class="ms-4">Ex. tear: to rip apart vs. a drop of liquid in the eye</dd>
 
-                <dt>A homonym is a pair of words that are both spelled and sound the same</dt>
-                <dd>Ex. bat: a flying mammal vs. a wooden club</dd>
+                <dt class="mt-4">Homonym</dt>
+                <dd class="mt-2 ms-4">A pair of words that are both spelled and sound the same</dd>
+                <dd class="ms-4">Ex. bat: a flying mammal vs. a wooden club</dd>
 
-                <dt>
-                    A heteronym is pair of words that sound the same, but are spelled differently
-                </dt>
-                <dd>
+                <dt class="mt-4">Heteronym</dt>
+                <dd class="mt-2 ms-4">
+                    A pair of words that sound the same, but are spelled differently
+                </dd>
+                <dd class="ms-4">
                     Very similar to homograph, but the exclusion is explicit - a homograph can also
                     be a homophone (making it a homonym), but a heterograph cannot
                 </dd>
             </dl>
-            <h4 class="text-header pun-type-header">We can do a similar thing for puns!</h4>
+            <h4 class="text-center fw-bold pb-3 mt-4">We can do a similar thing for puns!</h4>
             <dl>
-                <dt style="margin-top: 0">
-                    Homophonic puns use wordplay between two words that sound the same, but are
-                    spelled differently
-                </dt>
-                <dd>Ex. Would you like to hear a joke about paper? It's terrible</dd>
+                <dt>Homophonic pun</dt>
+                <dd class="mt-2 ms-4">
+                    Wordplay between two words that sound the same but are spelled differently
+                </dd>
+                <dd class="ms-4">Ex. Would you like to hear a joke about paper? It's terrible</dd>
 
-                <dt>
-                    Homonymic puns use wordplay between two words that are both spelled and sound
-                    the same
-                </dt>
-                <dd>Ex. Why don't they let football players wear glasses? It's a contact sport</dd>
+                <dt class="mt-4">Homonymic pun</dt>
+                <dd class="mt-2 ms-4">
+                    Wordplay between two words that are both spelled and sound the same
+                </dd>
+                <dd class="ms-4">
+                    Ex. Why don't they let football players wear glasses? It's a contact sport
+                </dd>
 
-                <dt>
-                    Heteronymic (or homographic) puns use wordplay between two words that are
-                    spelled the same, but sound different
-                </dt>
-                <dd>
+                <dt class="mt-4">Heteronymic (or homographic) pun</dt>
+                <dd class="mt-2 ms-4">
+                    Wordplay between two words that are spelled the same but sound different
+                </dd>
+                <dd class="ms-4">
                     Ex. I asked my music teacher why he kept a fish tank in the orchestra room. He
                     said, "Every good musician needs a little bass"
                 </dd>
-                <dd>
+                <dd class="ms-4">
                     Fun fact: These types of puns are rare in joke telling circles because you
-                    cannot correctly deliver a heteronymic pun correctly orally. Go ahead and try to
-                    tell this pun to a friend; the double meaning of "bass" does not come across
-                    nearly as well when spoken vs in writing
+                    cannot correctly deliver a heteronymic pun orally. Go ahead and try to tell this
+                    pun to a friend; the double meaning of "bass" does not come across nearly as
+                    well when spoken vs in writing
                 </dd>
             </dl>
         </div>
-    </app-container>
+    </div>
 </div>

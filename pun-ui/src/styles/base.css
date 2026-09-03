@@ -1,59 +1,21 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
     font-family: Arial, sans-serif;
     background-color: var(--color-blue-50);
     color: var(--color-blue-950);
 }
 
-img {
-    -webkit-user-drag: none;
-    user-select: none;
-}
-
 h1 {
-    font-size: var(--font-size-5xl);
     font-weight: bold;
 }
 
 h2 {
-    font-size: var(--font-size-4xl);
     font-weight: bold;
 }
 
 h3 {
-    font-size: var(--font-size-3xl);
     font-weight: bold;
 }
 
-h4 {
-    font-size: var(--font-size-2xl);
-}
-
-h5 {
-    font-size: var(--font-size-xl);
-}
-
-h6 {
-    font-size: var(--font-size-xl);
-}
-
 p {
-    font-size: var(--font-size-xl);
-}
-
-dt {
-    margin: var(--spacing-6) 0 0;
-    font-size: var(--font-size-xl);
-}
-
-dd {
-    font-size: var(--font-size-lg);
-    font-weight: normal;
-    margin-left: var(--spacing-8);
-    margin-top: var(--spacing-2);
+    font-size: var(--font-size-base);
 }

@@ -25,37 +25,16 @@
 
     /* Typography */
     --font-size-xs: 0.75rem;
-    --font-size-sm: 0.875rem;
-    --font-size-base: 1rem;
-    --font-size-lg: 1.125rem;
-    --font-size-xl: 1.25rem;
-    --font-size-2xl: 1.5rem;
-    --font-size-3xl: 1.875rem;
-    --font-size-4xl: 2.25rem;
-    --font-size-5xl: 3rem;
-
-    /* Spacing */
-    --spacing-1: 0.25rem;
-    --spacing-2: 0.5rem;
-    --spacing-3: 0.75rem;
-    --spacing-4: 1rem;
-    --spacing-6: 1.5rem;
-    --spacing-8: 2rem;
-    --spacing-10: 2.5rem;
-    --spacing-12: 3rem;
-    --spacing-16: 4rem;
-    --spacing-20: 5rem;
+    --font-size-base: 1.25rem;
 
     /* Layout */
-    --border-radius: 1rem;
-    --card-max-width: 580px;
-    --content-max-width: clamp(320px, 90vw, 960px);
-    --wide-max-width: clamp(320px, 90vw, 1280px);
+    --navbar-height: 80px;
     --mobile-nav-menu-width: clamp(200px, 50%, 425px);
 
     /* Breakpoints
-       mobile:  default (< 768px)
-       tablet:  >= 768px
-       desktop: >= 1024px
+        xs: < 576px (default)
+        sm: >= 576px
+        md: >= 768px
+        lg: >= 992px
     */
 }
