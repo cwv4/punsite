@@ -18,4 +18,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
         route: '/learn',
         placements: ['desktop-header', 'mobile-header', 'footer'],
     },
+    {
+        id: 'pun-list',
+        label: 'List of Puns',
+        route: '/pun-list',
+        placements: ['desktop-header', 'mobile-header', 'footer'],
+    },
 ];
