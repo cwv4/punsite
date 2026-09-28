@@ -40,7 +40,10 @@ package xyz.calebwarner.punprojects.data;
 import org.junit.jupiter.api.Test;
 import xyz.calebwarner.punprojects.model.Pun;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class PunRepositoryImplTest {
@@ -65,6 +68,14 @@ class PunRepositoryImplTest {
         Pun pun = punRepository.getPunById(1L);
         assertNotNull(pun);
         assertEquals(expectedPunString, pun.punString());
+    }
+
+    @Test
+    void getAllPuns_notNullOrEmpty() {
+        PunRepository punRepository = new PunRepositoryImpl();
+        List<Pun> puns = punRepository.getAllPuns();
+        assertNotNull(puns);
+        assertFalse(puns.isEmpty());
     }
 
 
