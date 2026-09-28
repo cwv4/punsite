@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PunList } from './pun-list';
 import { PunService } from '@shared/services/pun-service/pun-service';
-import { delay, of } from 'rxjs';
+import { delay, of, throwError } from 'rxjs';
 
 describe('PunList', () => {
     let component: PunList;
@@ -107,6 +107,9 @@ describe('PunList', () => {
         it('should show loading spinner on component start', async () => {
             const loadingSpinner = nativeElement.querySelector('[data-testid="loading-spinner"]');
             expect(loadingSpinner).toBeTruthy();
+
+            const punList = nativeElement.querySelectorAll('[data-testid="pun-list"]');
+            expect(punList.length).toBe(0);
         });
 
         it('should hide loading spinner on http load', async () => {
@@ -115,6 +118,44 @@ describe('PunList', () => {
 
             const loadingSpinner = nativeElement.querySelector('[data-testid="loading-spinner"]');
             expect(loadingSpinner).toBeFalsy();
+
+            const punList = nativeElement.querySelectorAll('[data-testid="pun-list"]');
+            expect(punList.length).toBe(1);
+            expect(punList[0].innerHTML).toBe('This is clearly a pun');
+        });
+    });
+
+    describe('http error', () => {
+        it('should show message on http error', () => {
+            mockPunService.getAllPuns.mockReturnValue(
+                throwError(() => new Error('Mock Pun Service unavailable')),
+            );
+            fixture = TestBed.createComponent(PunList);
+            component = fixture.componentInstance;
+            fixture.detectChanges();
+            nativeElement = fixture.nativeElement;
+
+            const errorMessage = nativeElement.querySelector('[data-testid="error-message"]');
+            expect(errorMessage).toBeTruthy();
+            expect(errorMessage?.innerHTML).toBe('No puns to display');
+
+            const punList = nativeElement.querySelectorAll('[data-testid="pun-list"]');
+            expect(punList.length).toBe(0);
+        });
+
+        it('should not show message on http success', () => {
+            mockPunService.getAllPuns.mockReturnValue(of([{ punString: 'This is clearly a pun' }]));
+            fixture = TestBed.createComponent(PunList);
+            component = fixture.componentInstance;
+            fixture.detectChanges();
+            nativeElement = fixture.nativeElement;
+
+            const errorMessage = nativeElement.querySelector('[data-testid="error-message"]');
+            expect(errorMessage).toBeFalsy();
+
+            const punList = nativeElement.querySelectorAll('[data-testid="pun-list"]');
+            expect(punList.length).toBe(1);
+            expect(punList[0].innerHTML).toBe('This is clearly a pun');
         });
     });
 });
