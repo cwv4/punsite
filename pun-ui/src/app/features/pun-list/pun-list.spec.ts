@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PunList } from './pun-list';
 import { PunService } from '@shared/services/pun-service/pun-service';
-import { of } from 'rxjs';
+import { delay, of } from 'rxjs';
 
 describe('PunList', () => {
     let component: PunList;
@@ -85,6 +85,36 @@ describe('PunList', () => {
             expect(punList[3].innerHTML).toBe('Pun4');
             expect(punList[4].innerHTML).toBe('Pun5');
             expect(punList[5].innerHTML).toBe('Pun6');
+        });
+    });
+
+    describe('page loading', () => {
+        beforeEach(() => {
+            vi.useFakeTimers();
+            mockPunService.getAllPuns.mockReturnValue(
+                of([{ punString: 'This is clearly a pun' }]).pipe(delay(50)),
+            );
+            fixture = TestBed.createComponent(PunList);
+            component = fixture.componentInstance;
+            fixture.detectChanges();
+            nativeElement = fixture.nativeElement;
+        });
+
+        afterEach(() => {
+            vi.useRealTimers();
+        });
+
+        it('should show loading spinner on component start', async () => {
+            const loadingSpinner = nativeElement.querySelector('[data-testid="loading-spinner"]');
+            expect(loadingSpinner).toBeTruthy();
+        });
+
+        it('should hide loading spinner on http load', async () => {
+            vi.advanceTimersByTime(50);
+            fixture.detectChanges();
+
+            const loadingSpinner = nativeElement.querySelector('[data-testid="loading-spinner"]');
+            expect(loadingSpinner).toBeFalsy();
         });
     });
 });
