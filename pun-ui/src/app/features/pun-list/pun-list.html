@@ -1,5 +1,9 @@
 <div class="container">
     <h1 class="mb-5 pb-5 py-5 text-center">A List of Puns</h1>
 
-    <app-two-column-list [list]="punList"></app-two-column-list>
+    <div class="container mb-5 pb-5 d-md-grid grid-columns">
+        @for (item of puns(); track $index) {
+            <p class="px-4 pb-4" data-testid="pun-list">{{ item }}</p>
+        }
+    </div>
 </div>
