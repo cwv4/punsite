@@ -16,7 +16,7 @@ export class PunList {
 
     readonly puns = toSignal(
         this.punService.getAllPuns().pipe(
-            map((puns) => (puns ?? []).map((pun) => pun.punString)),
+            map((puns) => puns ?? []),
             finalize(() => this.loading.set(false)),
             catchError((error) => {
                 console.error(error);

@@ -40,7 +40,7 @@ describe('PunList', () => {
 
     describe('pun list', () => {
         beforeEach(() => {
-            mockPunService.getAllPuns.mockReturnValue(of([{ punString: 'This is clearly a pun' }]));
+            mockPunService.getAllPuns.mockReturnValue(of(['This is clearly a pun']));
             fixture = TestBed.createComponent(PunList);
             component = fixture.componentInstance;
             fixture.detectChanges();
@@ -61,14 +61,7 @@ describe('PunList', () => {
     describe('pun list with multiple', () => {
         beforeEach(() => {
             mockPunService.getAllPuns.mockReturnValue(
-                of([
-                    { punString: 'Pun1' },
-                    { punString: 'Pun2' },
-                    { punString: 'Pun3' },
-                    { punString: 'Pun4' },
-                    { punString: 'Pun5' },
-                    { punString: 'Pun6' },
-                ]),
+                of(['Pun1', 'Pun2', 'Pun3', 'Pun4', 'Pun5', 'Pun6']),
             );
             fixture = TestBed.createComponent(PunList);
             component = fixture.componentInstance;
@@ -92,7 +85,7 @@ describe('PunList', () => {
         beforeEach(() => {
             vi.useFakeTimers();
             mockPunService.getAllPuns.mockReturnValue(
-                of([{ punString: 'This is clearly a pun' }]).pipe(delay(50)),
+                of(['This is clearly a pun']).pipe(delay(50)),
             );
             fixture = TestBed.createComponent(PunList);
             component = fixture.componentInstance;
@@ -144,7 +137,7 @@ describe('PunList', () => {
         });
 
         it('should not show message on http success', () => {
-            mockPunService.getAllPuns.mockReturnValue(of([{ punString: 'This is clearly a pun' }]));
+            mockPunService.getAllPuns.mockReturnValue(of(['This is clearly a pun']));
             fixture = TestBed.createComponent(PunList);
             component = fixture.componentInstance;
             fixture.detectChanges();

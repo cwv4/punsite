@@ -30,27 +30,25 @@ describe('PunService', () => {
 
     describe('get all puns', () => {
         beforeEach(() => {
-            mockPunHttpService.getAllPuns.mockReturnValue(
-                of([{ punString: 'This is clearly a pun' }]),
-            );
+            mockPunHttpService.getAllPuns.mockReturnValue(of(['This is clearly a pun']));
         });
 
         it('should forward pun list from http service first call', () => {
             let result;
             service.getAllPuns().subscribe((value) => (result = value));
-            expect(result).toEqual([{ punString: 'This is clearly a pun' }]);
+            expect(result).toEqual(['This is clearly a pun']);
             expect(mockPunHttpService.getAllPuns).toHaveBeenCalledTimes(1);
         });
 
         it('should use cache for second call', () => {
             let result;
             service.getAllPuns().subscribe((value) => (result = value));
-            expect(result).toEqual([{ punString: 'This is clearly a pun' }]);
+            expect(result).toEqual(['This is clearly a pun']);
             expect(mockPunHttpService.getAllPuns).toHaveBeenCalledTimes(1);
 
             let cachedResult;
             service.getAllPuns().subscribe((value) => (cachedResult = value));
-            expect(cachedResult).toEqual([{ punString: 'This is clearly a pun' }]);
+            expect(cachedResult).toEqual(['This is clearly a pun']);
             expect(mockPunHttpService.getAllPuns).toHaveBeenCalledTimes(1);
         });
     });

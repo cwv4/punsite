@@ -2,7 +2,6 @@ import { TestBed } from '@angular/core/testing';
 
 import { PunHttpService } from './pun-http-service';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { PunService } from '@services/pun-service/pun-service';
 import { provideHttpClient } from '@angular/common/http';
 
 describe('PunHttpService', () => {
@@ -11,7 +10,7 @@ describe('PunHttpService', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [PunService, provideHttpClient(), provideHttpClientTesting()],
+            providers: [provideHttpClient(), provideHttpClientTesting()],
         });
         service = TestBed.inject(PunHttpService);
         httpTesting = TestBed.inject(HttpTestingController);
@@ -26,15 +25,15 @@ describe('PunHttpService', () => {
     });
 
     it('should get all puns', () => {
-        const mockPuns = [{ punString: 'This is clearly a pun' }];
+        const mockPuns = ['This is clearly a pun'];
+        let result: string[] | undefined;
 
-        service.getAllPuns().subscribe((puns) => {
-            expect(puns).toEqual(mockPuns);
-        });
+        service.getAllPuns().subscribe((puns) => (result = puns));
 
-        const req = httpTesting.expectOne('/api/pun/list/all');
+        const req = httpTesting.expectOne('/api/pun/all');
         expect(req.request.method).toBe('GET');
 
         req.flush(mockPuns);
+        expect(result).toEqual(mockPuns);
     });
 });
